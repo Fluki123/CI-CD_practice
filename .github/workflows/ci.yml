@@ -36,7 +36,7 @@ jobs:
 
       - name: Check CSS syntax and rules
         shell: bash
-        run: npx --yes stylelint "**/*.css" --config-basedir . --config <(echo '{"extends":"stylelint-config-standard"}')
+        run: npx --yes stylelint "**/*.css" --config .stylelintrc.json
 
       - name: Verify CSS file exists and is non-empty
         run: test -s index.css
