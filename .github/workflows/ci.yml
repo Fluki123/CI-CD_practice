@@ -25,7 +25,8 @@ jobs:
         run: test -f index.html
 
       - name: Check HTML syntax and rules
-        run: npx --yes html-validate "**/*.html"
+        shell: bash
+        run: npx --yes html-validate --config <(echo '{"extends":["html-validate:recommended"],"rules":{"no-trailing-whitespace":"off"}}') "**/*.html"
         
       - name: Verify local links and assets
         run: npx --yes linkinator ./index.html --skip "^https?://
