@@ -1,0 +1,42 @@
+name: CI Development
+
+on:
+  pull_request:
+    branches:
+      - develop
+  push:
+    branches:
+      - develop
+
+permissions:
+  contents: read
+
+jobs:
+  validate-website:
+    name: Validate HTML & Assets
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Verify entry file exists
+        run: test -f index.html
+
+      - name: Check HTML syntax and rules
+        run: npx --yes html-validate "**/*.html"
+
+      - name: Verify local links and assets
+        run: npx --yes linkinator ./index.html --skip "^https?://"
+
+      - name: Check CSS syntax and rules
+        shell: bash
+        run: npx --yes stylelint "**/*.css" --config .stylelintrc.json
+
+      - name: Verify CSS file exists and is non-empty
+        run: test -s index.css
